@@ -1,0 +1,37 @@
+/* Support- und Rechtsseiten auf eloxy.torchtechnology.de, im Look der Startseite (Papier, Tinte, Serifen).
+   Das HTML kommt unverändert aus Website/eloxy, nur die Pfade schreibt build.sh um. */
+@font-face{font-family:"Source Serif";font-weight:200 900;font-display:swap;src:url(/fonts/SourceSerif4.woff2) format("woff2")}
+:root{
+  color-scheme:light;
+  --paper:#F6F3EC;--ink:#121B45;--text:#2E3658;--muted:#5C678F;--hair:rgba(18,27,69,.13);--pink:#F47CB4;--pink-ink:#C2457C;
+  --serif:ui-serif,"Source Serif","New York",Georgia,serif;
+  color:var(--text);
+  background:var(--paper);
+  font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body{margin:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+header,main,footer{width:min(calc(100% - 2*max(20px,env(safe-area-inset-left))),42rem);margin-inline:auto}
+header{padding-block:calc(1.25rem + env(safe-area-inset-top)) 1rem;border-bottom:1px solid var(--hair)}
+.brand{display:inline-flex;align-items:center;gap:.55rem;font:700 1.6rem/1 var(--serif);letter-spacing:-.04em;color:var(--ink);text-decoration:none;text-transform:lowercase}
+.brand:before{content:"";width:28px;height:28px;background:url(/img/favicon.svg) center/contain no-repeat}
+nav{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.9rem}
+nav a{padding-block:.45rem;font-size:.95rem;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--pink)}
+a{color:var(--ink);text-underline-offset:.22em;text-decoration-color:rgba(18,27,69,.35)}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink-ink);outline-offset:3px;border-radius:4px}
+main{padding-block:clamp(2.25rem,7vw,4rem) 2.5rem}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;color:var(--ink);hyphens:manual;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.05;margin:0 0 1.75rem}
+h2{font-size:1.4rem;line-height:1.2;margin:0 0 .7rem}
+section{border-top:1px solid var(--hair);padding-block:1.4rem}
+p,address,dl,ul,ol{margin:0}
+p+p,p+ul,ul+p{margin-top:.85rem}
+address{font-style:normal}
+dt{color:var(--ink);font-weight:600;margin-top:.75rem}
+dd{margin:0}
+footer{border-top:1px solid var(--hair);padding-block:1.25rem calc(2rem + env(safe-area-inset-bottom));color:var(--muted);font-size:.875rem}

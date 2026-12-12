@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Eloxy's dark mascot for light backgrounds, as used in Mascot.draw. -->
+  <g transform="rotate(-6 32 32)">
+    <g fill="#121B45">
+      <rect x="4" y="6" width="56" height="44" rx="10"/>
+      <path d="M17 48v12l14-12z"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="23" cy="24" r="4"/>
+      <circle cx="41" cy="24" r="4"/>
+    </g>
+    <path d="M21 34c5 7 17 7 22 0" fill="none" stroke="#F47CB4" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>
