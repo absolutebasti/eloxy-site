@@ -9,7 +9,7 @@
 // Before paint: which device is this, and is script running at all (reveal animations only with script).
 (function(d,n){var ua=n.userAgent||'';d.dataset.dev=/Android/i.test(ua)?'android':(/iPhone|iPad|iPod/.test(ua)||(n.platform==='MacIntel'&&n.maxTouchPoints>1))?'ios':'other';d.classList.add('js');})(document.documentElement,navigator);
 </script>
-<title>Eloxy – Wortschatz-App für iPhone</title>
+<title>Eloxy – Wortschatz-App für iPhone und Android</title>
 <meta name="description" content="Erweitere deinen Wortschatz mit Eloxy: über 11.000 Wörter pro Sprache in 28 Themen, dazu Redewendungen und Zitate. Kostenlos, ohne Werbung, ohne Konto.">
 <link rel="canonical" href="https://eloxy.torchtechnology.de/">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
 <link rel="preload" href="img/saal.webp" as="image" media="(max-width:599px)">
 <link rel="preload" href="img/saal-weit.webp" as="image" media="(min-width:600px)">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Eloxy – Wortschatz","operatingSystem":"iOS 18.0 or later","applicationCategory":"EducationalApplication","inLanguage":["de","en","fr","es","it"],"url":"https://eloxy.torchtechnology.de/","downloadUrl":"https://apps.apple.com/app/id6840984454","image":"https://eloxy.torchtechnology.de/img/app-icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"TORCHTECHNOLOGY LTD","url":"https://torchtechnology.de/"}}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Eloxy – Wortschatz","operatingSystem":"iOS 18.0 or later, Android","applicationCategory":"EducationalApplication","inLanguage":["de","en","fr","es","it"],"url":"https://eloxy.torchtechnology.de/","downloadUrl":"https://apps.apple.com/app/id6840984454","image":"https://eloxy.torchtechnology.de/img/app-icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"TORCHTECHNOLOGY LTD","url":"https://torchtechnology.de/"}}
 </script>
 <style>
 /* Mobile first: the rules below are the phone (320 px up). Larger layouts only add through min-width: 600 tablet, 900 desktop.
@@ -126,7 +126,8 @@ p{margin:0}
 .qr{display:none;flex:none;width:104px;height:104px;padding:8px;background:#fff;border-radius:12px}
 .trust{margin-top:14px;font-size:14px;line-height:1.4;color:var(--muted)}
 .droid{display:none;margin-top:8px;font-size:14px;color:var(--muted)}
-[data-dev=android] .droid{display:block}
+.badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+[data-dev=ios] .badge.gp,[data-dev=android] .badge.as{display:none}
 [data-dev=ios] .badge img{height:56px}
 
 /* Three facts: only real numbers (README, store listing). */
@@ -313,12 +314,12 @@ footer a:hover{color:#fff}
 <main id="main">
 <section class="hero">
   <div class="hero-in">
-    <p class="kicker up" data-t="hero.kicker">Wortschatz-App für iPhone</p>
+    <p class="kicker up" data-t="hero.kicker">Wortschatz-App für iPhone und Android</p>
     <h1 class="up" data-t="hero.h1">Erweitere deinen<br>Wortschatz<span class="dot">.</span></h1>
     <p class="lead up2" data-t="hero.lead">Neue Wörter, Redewendungen und Zitate zu den Themen, die dich interessieren.</p>
     <div class="get up2">
       <div class="get-l">
-        <a class="badge" href="https://apps.apple.com/app/id6840984454" data-store><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="156" height="52"></a>
+        <span class="badges"><a class="badge as" href="https://apps.apple.com/app/id6840984454" data-store><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="156" height="52"></a><a class="badge gp" href="https://play.google.com/store/apps/details?id=de.torchtechnology.eloxy" data-play><img data-badge-play src="img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-t-alt="badge.play" width="175" height="52"></a></span>
         <p class="note"><strong data-t="scan1">Mit dem iPhone scannen</strong><span data-t="scan2">und Eloxy direkt laden</span></p>
       </div>
       <img class="qr" src="img/qr-app-store.svg" alt="" width="104" height="104">
@@ -413,12 +414,12 @@ footer a:hover{color:#fff}
     <p class="lead" data-t="end.p">Kostenlos, ohne Werbung und ohne In-App-Käufe.</p>
     <div class="get">
       <div class="get-l">
-        <a class="badge" href="https://apps.apple.com/app/id6840984454" data-store><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="156" height="52" loading="lazy"></a>
+        <span class="badges"><a class="badge as" href="https://apps.apple.com/app/id6840984454" data-store><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="156" height="52" loading="lazy"></a><a class="badge gp" href="https://play.google.com/store/apps/details?id=de.torchtechnology.eloxy" data-play><img data-badge-play src="img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-t-alt="badge.play" width="175" height="52" loading="lazy"></a></span>
         <p class="note"><strong data-t="scan1">Mit dem iPhone scannen</strong><span data-t="scan2">und Eloxy direkt laden</span></p>
       </div>
       <img class="qr" src="img/qr-app-store.svg" alt="" width="104" height="104" loading="lazy">
     </div>
-    <p class="trust" data-t="end.req">Für iPhone mit iOS 18 oder neuer.</p>
+    <p class="trust" data-t="end.req">Für iPhone mit iOS 18 oder neuer und für Android.</p>
   </div>
 </section>
 </main>
@@ -426,7 +427,7 @@ footer a:hover{color:#fff}
 <div class="getbar" id="getbar" aria-hidden="true">
   <img class="app" src="img/app-icon.png" alt="" width="256" height="256" loading="lazy">
   <p><strong>Eloxy</strong><span data-t="bar">Wortschatz-App</span></p>
-  <a class="badge" href="https://apps.apple.com/app/id6840984454" data-store tabindex="-1"><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="120" height="40" loading="lazy"></a>
+  <span class="badges"><a class="badge as" href="https://apps.apple.com/app/id6840984454" data-store tabindex="-1"><img data-badge src="img/badges/app-store-de.svg" alt="Laden im App Store" data-t-alt="badge" width="120" height="40" loading="lazy"></a><a class="badge gp" href="https://play.google.com/store/apps/details?id=de.torchtechnology.eloxy" data-play tabindex="-1"><img data-badge-play src="img/badges/google-play-de.png" alt="Jetzt bei Google Play" data-t-alt="badge.play" width="135" height="40" loading="lazy"></a></span>
 </div>
 <div class="dock" id="dock" aria-hidden="true">
   <img src="img/qr-app-store.svg" alt="" width="84" height="84" loading="lazy">
@@ -437,7 +438,7 @@ footer a:hover{color:#fff}
   <nav aria-label="Rechtliches" data-t-aria="legal"><a href="/support/" data-legal="support" data-t="lg.support">Support</a><a href="/datenschutz/" data-legal="privacy" data-t="lg.privacy">Datenschutz</a><a href="/nutzungsbedingungen/" data-legal="terms" data-t="lg.terms">Nutzungsbedingungen</a><a href="/impressum/" data-legal="imprint" data-t="lg.imprint">Impressum</a></nav>
   <p>© 2026 TORCHTECHNOLOGY LTD · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
   <p class="fine" data-t="fine">App-Screens mit Beispieldaten. Fotos: Hauptlesesaal der Library of Congress, Washington, D.C., von <a href="https://www.loc.gov/pictures/item/2011635788/">Carol M. Highsmith</a> (Carol M. Highsmith Archive, Library of Congress) und <a href="https://commons.wikimedia.org/wiki/File:20171201SM007-Pano.jpg">Shawn Miller</a> (CC0).</p>
-  <p class="fine" lang="en">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+  <p class="fine" lang="en">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 
 <script>
@@ -454,12 +455,12 @@ var LEGAL={
 // German stays in the HTML. Every other language is written for its readers, in the voice of the store listing.
 var T={
 en:{
-  title:'Eloxy – Vocabulary app for iPhone',
+  title:'Eloxy – Vocabulary app for iPhone and Android',
   desc:'Grow your vocabulary with Eloxy: more than 11,000 words per language across 28 topics, plus idioms and quotes. Free, with no ads and no account.',
   skip:'Skip to content',lang:'Language',menu:'Menu',legal:'Legal','nav.learn':'How it works','nav.langs':'Languages',cta:'Get the app',
-  'hero.kicker':'Vocabulary app for iPhone','hero.h1':'Grow your<br>vocabulary<span class="dot">.</span>',
+  'hero.kicker':'Vocabulary app for iPhone and Android','hero.h1':'Grow your<br>vocabulary<span class="dot">.</span>',
   'hero.lead':'New words, idioms and quotes on the topics you care about.',
-  badge:'Download on the App Store',scan1:'Scan with your iPhone',scan2:'to get Eloxy',trust:'Free, with no ads and no account.',
+  'badge.play':'Get it on Google Play',badge:'Download on the App Store',scan1:'Scan with your iPhone',scan2:'to get Eloxy',trust:'Free, with no ads and no account.',
   droid:'Eloxy is currently available for iPhone.',
   'f1.n':'11,000+',f1:'words per language',f2:'topics, from everyday life to philosophy',f3:'languages, all offline',
   'c1.k':'Five exercises','c1.h':'Meet a word in context.','c1.p':'Read the sentence and work out what the word means. Then fill it in, tell it apart from similar words and use it in a sentence of your own.',
@@ -473,18 +474,18 @@ en:{
   't2.h':'Streak and streak freeze','t2.p':'Your streak counts the days in a row. A streak freeze covers a missed day.',
   't3.p':'Words from your learning history and your streak, right on your Home Screen.',
   't4.h':'Private and offline','t4.p':'Your progress stays on your iPhone, and Eloxy works without an internet connection.',
-  'end.h':'What will your<br>next word be?','end.p':'Free, with no ads and no in-app purchases.','end.req':'For iPhone with iOS 18 or later.',
+  'end.h':'What will your<br>next word be?','end.p':'Free, with no ads and no in-app purchases.','end.req':'For iPhone with iOS 18 or later and for Android.',
   bar:'Vocabulary app',
   'lg.support':'Support','lg.privacy':'Privacy','lg.terms':'Terms of use','lg.imprint':'Legal notice',
   fine:'App screens show sample data. Photos: Main Reading Room, Library of Congress, Washington, D.C., by <a href="https://www.loc.gov/pictures/item/2011635788/">Carol M. Highsmith</a> (Carol M. Highsmith Archive, Library of Congress) and <a href="https://commons.wikimedia.org/wiki/File:20171201SM007-Pano.jpg">Shawn Miller</a> (CC0).'
 },
 fr:{
-  title:'Eloxy – L’app de vocabulaire pour iPhone',
+  title:'Eloxy – L’app de vocabulaire pour iPhone et Android',
   desc:'Enrichis ton vocabulaire avec Eloxy : plus de 11 000 mots par langue dans 28 thèmes, des expressions et des citations. Gratuit, sans publicité, sans compte.',
   skip:'Aller au contenu',lang:'Langue',menu:'Menu',legal:'Informations légales','nav.learn':'Comment ça marche','nav.langs':'Langues',cta:'Télécharger',
-  'hero.kicker':'L’app de vocabulaire pour iPhone','hero.h1':'Enrichis ton<br>vocabulaire<span class="dot">.</span>',
+  'hero.kicker':'L’app de vocabulaire pour iPhone et Android','hero.h1':'Enrichis ton<br>vocabulaire<span class="dot">.</span>',
   'hero.lead':'De nouveaux mots, des expressions et des citations sur les thèmes qui te passionnent.',
-  badge:'Télécharger dans l’App Store',scan1:'Scanne avec ton iPhone',scan2:'pour télécharger Eloxy',trust:'Gratuit, sans publicité, sans compte.',
+  'badge.play':'Disponible sur Google Play',badge:'Télécharger dans l’App Store',scan1:'Scanne avec ton iPhone',scan2:'pour télécharger Eloxy',trust:'Gratuit, sans publicité, sans compte.',
   droid:'Eloxy est disponible pour l’instant sur iPhone.',
   'f1.n':'11&#8239;000+',f1:'mots par langue',f2:'thèmes, du quotidien à la philosophie',f3:'langues, toutes hors ligne',
   'c1.k':'Cinq exercices','c1.h':'Un mot dans son contexte.','c1.p':'Lis la phrase et déduis le sens du mot. Ensuite, replace-le dans un texte, distingue-le de ses voisins et utilise-le dans ta propre phrase.',
@@ -498,18 +499,18 @@ fr:{
   't2.h':'Série et joker','t2.p':'Ta série compte les jours d’affilée. Un joker de série couvre un jour manqué.',
   't3.p':'Des mots de ton parcours et ta série, directement sur l’écran d’accueil.',
   't4.h':'Privé et hors ligne','t4.p':'Ta progression reste sur ton iPhone, et Eloxy fonctionne même sans connexion.',
-  'end.h':'Quel sera ton<br>prochain mot&nbsp;?','end.p':'Gratuit, sans publicité ni achat intégré.','end.req':'Pour iPhone avec iOS 18 ou version ultérieure.',
+  'end.h':'Quel sera ton<br>prochain mot&nbsp;?','end.p':'Gratuit, sans publicité ni achat intégré.','end.req':'Pour iPhone avec iOS 18 ou version ultérieure, et pour Android.',
   bar:'App de vocabulaire',
   'lg.support':'Assistance','lg.privacy':'Confidentialité','lg.terms':'Conditions d’utilisation','lg.imprint':'Mentions légales',
   fine:'Captures d’écran avec des données d’exemple. Photos : salle de lecture principale de la Library of Congress, Washington, D.C., par <a href="https://www.loc.gov/pictures/item/2011635788/">Carol M. Highsmith</a> (Carol M. Highsmith Archive, Library of Congress) et <a href="https://commons.wikimedia.org/wiki/File:20171201SM007-Pano.jpg">Shawn Miller</a> (CC0).'
 },
 es:{
-  title:'Eloxy – App de vocabulario para iPhone',
+  title:'Eloxy – App de vocabulario para iPhone y Android',
   desc:'Amplía tu vocabulario con Eloxy: más de 11.000 palabras por idioma en 28 temas, además de expresiones y citas. Gratis, sin anuncios y sin cuenta.',
   skip:'Ir al contenido',lang:'Idioma',menu:'Menú',legal:'Información legal','nav.learn':'Cómo funciona','nav.langs':'Idiomas',cta:'Descargar',
-  'hero.kicker':'La app de vocabulario para iPhone','hero.h1':'Amplía tu<br>vocabulario<span class="dot">.</span>',
+  'hero.kicker':'La app de vocabulario para iPhone y Android','hero.h1':'Amplía tu<br>vocabulario<span class="dot">.</span>',
   'hero.lead':'Palabras nuevas, expresiones y citas sobre los temas que te interesan.',
-  badge:'Descargar en el App Store',scan1:'Escanea con tu iPhone',scan2:'para descargar Eloxy',trust:'Gratis, sin anuncios y sin cuenta.',
+  'badge.play':'Disponible en Google Play',badge:'Descargar en el App Store',scan1:'Escanea con tu iPhone',scan2:'para descargar Eloxy',trust:'Gratis, sin anuncios y sin cuenta.',
   droid:'Por ahora, Eloxy está disponible para iPhone.',
   'f1.n':'11.000+',f1:'palabras por idioma',f2:'temas, de la vida cotidiana a la filosofía',f3:'idiomas, todos sin conexión',
   'c1.k':'Cinco ejercicios','c1.h':'Cada palabra en su contexto.','c1.p':'Lee la frase y deduce el significado. Después, colócala en su hueco, distínguela de otras parecidas y úsala en una frase tuya.',
@@ -523,18 +524,18 @@ es:{
   't2.h':'Racha y protector','t2.p':'Tu racha cuenta los días seguidos. Un protector la mantiene si te saltas un día.',
   't3.p':'Palabras de tu aprendizaje y tu racha, directamente en la pantalla de inicio.',
   't4.h':'Privado y sin conexión','t4.p':'Tu progreso se queda en tu iPhone, y Eloxy funciona también sin internet.',
-  'end.h':'¿Cuál será tu<br>próxima palabra?','end.p':'Gratis, sin anuncios ni compras integradas.','end.req':'Para iPhone con iOS 18 o posterior.',
+  'end.h':'¿Cuál será tu<br>próxima palabra?','end.p':'Gratis, sin anuncios ni compras integradas.','end.req':'Para iPhone con iOS 18 o posterior, y para Android.',
   bar:'App de vocabulario',
   'lg.support':'Ayuda','lg.privacy':'Privacidad','lg.terms':'Condiciones de uso','lg.imprint':'Aviso legal',
   fine:'Capturas con datos de ejemplo. Fotos: sala de lectura principal de la Library of Congress, Washington, D.C., de <a href="https://www.loc.gov/pictures/item/2011635788/">Carol M. Highsmith</a> (Carol M. Highsmith Archive, Library of Congress) y <a href="https://commons.wikimedia.org/wiki/File:20171201SM007-Pano.jpg">Shawn Miller</a> (CC0).'
 },
 it:{
-  title:'Eloxy – App di vocabolario per iPhone',
+  title:'Eloxy – App di vocabolario per iPhone e Android',
   desc:'Arricchisci il tuo vocabolario con Eloxy: oltre 11.000 parole per lingua in 28 argomenti, con modi di dire e citazioni. Gratis, senza pubblicità e senza account.',
   skip:'Vai al contenuto',lang:'Lingua',menu:'Menu',legal:'Note legali','nav.learn':'Come funziona','nav.langs':'Lingue',cta:'Scarica l’app',
-  'hero.kicker':'L’app di vocabolario per iPhone','hero.h1':'Arricchisci il tuo<br>vocabolario<span class="dot">.</span>',
+  'hero.kicker':'L’app di vocabolario per iPhone e Android','hero.h1':'Arricchisci il tuo<br>vocabolario<span class="dot">.</span>',
   'hero.lead':'Parole nuove, modi di dire e citazioni sugli argomenti che ti appassionano.',
-  badge:'Scarica su App Store',scan1:'Inquadra con il tuo iPhone',scan2:'per scaricare Eloxy',trust:'Gratis, senza pubblicità e senza account.',
+  'badge.play':'Disponibile su Google Play',badge:'Scarica su App Store',scan1:'Inquadra con il tuo iPhone',scan2:'per scaricare Eloxy',trust:'Gratis, senza pubblicità e senza account.',
   droid:'Per ora Eloxy è disponibile per iPhone.',
   'f1.n':'11.000+',f1:'parole per lingua',f2:'argomenti, dalla vita quotidiana alla filosofia',f3:'lingue, tutte offline',
   'c1.k':'Cinque esercizi','c1.h':'Ogni parola nel suo contesto.','c1.p':'Leggi la frase e prova a coglierne il significato. Poi inseriscila al posto giusto, distinguila da quelle simili e usala in una frase tua.',
@@ -548,7 +549,7 @@ it:{
   't2.h':'Serie e protezione','t2.p':'La tua serie conta i giorni consecutivi. Una protezione della serie copre un giorno saltato.',
   't3.p':'Parole dal tuo percorso e la tua serie, direttamente nella schermata Home.',
   't4.h':'Privato e offline','t4.p':'I tuoi progressi restano sul tuo iPhone, ed Eloxy funziona anche senza internet.',
-  'end.h':'Quale sarà la tua<br>prossima parola?','end.p':'Gratis, senza pubblicità né acquisti in-app.','end.req':'Per iPhone con iOS 18 o versioni successive.',
+  'end.h':'Quale sarà la tua<br>prossima parola?','end.p':'Gratis, senza pubblicità né acquisti in-app.','end.req':'Per iPhone con iOS 18 o versioni successive, e per Android.',
   bar:'App di vocabolario',
   'lg.support':'Assistenza','lg.privacy':'Privacy','lg.terms':'Condizioni d’uso','lg.imprint':'Note legali',
   fine:'Schermate con dati di esempio. Foto: sala di lettura principale della Library of Congress, Washington, D.C., di <a href="https://www.loc.gov/pictures/item/2011635788/">Carol M. Highsmith</a> (Carol M. Highsmith Archive, Library of Congress) e <a href="https://commons.wikimedia.org/wiki/File:20171201SM007-Pano.jpg">Shawn Miller</a> (CC0).'
@@ -571,6 +572,7 @@ function setLang(l){
   document.querySelectorAll('img[data-shot]').forEach(function(el){el.src='img/app/'+l+'/'+el.dataset.shot+'.webp';});
   // The French badge is a little wider (Apple artwork 126.5 × 40 instead of 119.7 × 40).
   document.querySelectorAll('img[data-badge]').forEach(function(el){el.src='img/badges/app-store-'+l+'.svg';el.width=Math.round(el.height*(l==='fr'?126.51:119.66)/40);});
+  document.querySelectorAll('img[data-badge-play]').forEach(function(el){el.src='img/badges/google-play-'+l+'.png';});
   document.querySelectorAll('[data-legal]').forEach(function(el){el.href=LEGAL[l][el.dataset.legal];});
   document.title=tr('title',DE.title);
   document.querySelector('meta[name=description]').content=tr('desc',DE.desc);
@@ -643,6 +645,10 @@ if('IntersectionObserver' in window){
 }else{
   document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
 }
+</script>
+<script>
+// Android visitors: "App laden" opens Google Play.
+if(document.documentElement.dataset.dev==='android')document.querySelectorAll('a.cta[data-store],a.menu-get[data-store]').forEach(function(a){a.href='https://play.google.com/store/apps/details?id=de.torchtechnology.eloxy';});
 </script>
 </body>
 </html>
