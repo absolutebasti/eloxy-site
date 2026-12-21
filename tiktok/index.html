@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="robots" content="noindex">
+<title>Eloxy – Erweitere deinen Wortschatz</title>
+<link rel="canonical" href="https://eloxy.torchtechnology.de/tiktok/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Eloxy">
+<meta property="og:image" content="https://eloxy.torchtechnology.de/img/og-2.jpg">
+<style>
+@font-face{font-family:"Source Serif";font-weight:200 900;font-display:swap;src:url(/fonts/SourceSerif4.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  background:#F6F3EC;color:#121B45;text-align:center;
+  font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+}
+main{width:100%;margin:auto;padding:16px 0 32px}
+p,h1{margin:0;text-wrap:balance}
+.mark{position:relative;width:96px;width:clamp(68px,13svh,108px);margin:auto}
+.mark img{display:block;width:100%;height:auto;border-radius:22.5%;box-shadow:0 10px 24px -8px #121B4559}
+.mark svg{position:absolute;inset:0 auto auto -50%;width:200%;pointer-events:none}
+.name{margin-top:12px;font-size:21px;font-weight:700;letter-spacing:-.04em}
+h1{
+  margin:22px auto 0;max-width:10em;
+  font:700 clamp(32px,10.6vw,58px)/1.04 ui-serif,"Source Serif","New York",Georgia,serif;
+  letter-spacing:-.03em;
+}
+h1 span:last-child{color:#F47CB4}
+#trust{margin:16px auto 0;color:#404967}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin:32px auto 0}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #C2457C;outline-offset:5px}
+.stores a{border-radius:11px}
+.stores img{display:block;height:62px;width:auto;max-width:100%}
+#hint{margin:24px auto 0;max-width:24em;font-size:15px;line-height:1.5;color:#505B80}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;color:#505B80;font-size:14px}
+footer a{display:flex;align-items:center;min-height:44px}
+@media(max-height:650px){
+  main{padding:0 0 12px}
+  .mark{width:64px}
+  .name{margin-top:8px;font-size:18px}
+  h1{margin-top:12px;font-size:clamp(30px,10vw,40px)}
+  #trust{margin-top:10px;font-size:16px}
+  .stores,#hint{margin-top:18px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">
+    <img src="/img/app-icon.png" alt="" width="256" height="256">
+    <svg viewBox="0 0 200 100" aria-hidden="true">
+      <path d="M30 18l-7-10M21 30 7 25M23 44l-10 2" fill="none" stroke="#F47CB4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M173 51q1 14 13 16-12 2-13 16-2-14-14-16 12-2 14-16" fill="#F47CB4"/>
+      <path d="M189 37q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="#121B45"/>
+    </svg>
+  </div>
+  <p class="name">Eloxy</p>
+  <h1><span id="headline">Erweitere deinen Wortschatz</span><span>.</span></h1>
+  <p id="trust">Kostenlos, ohne Werbung, ohne Konto.</p>
+  <!-- Keep both destinations in the HTML. No click handler, new window or automatic navigation. -->
+  <div class="stores">
+    <a id="ios" href="https://apps.apple.com/app/id6840984454?pt=129684961&amp;ct=tiktok&amp;mt=8"><img src="/img/badges/app-store-de.svg" alt="Im App Store laden"></a>
+    <a id="android" href="https://play.google.com/store/apps/details?id=de.torchtechnology.eloxy"><img src="/img/badges/google-play-de.png" alt="Jetzt bei Google Play"></a>
+  </div>
+  <p id="hint" hidden>Der Store öffnet sich nicht? Tippe oben rechts auf ⋯ und wähle „Im Browser öffnen“.</p>
+</main>
+<footer>
+  <a id="support" href="/support/">Support</a>
+  <a id="privacy" href="/datenschutz/">Datenschutz</a>
+  <a id="imprint" href="/impressum/">Impressum</a>
+</footer>
+<script>
+(function(){
+  const get=id=>document.getElementById(id);
+  const ua=navigator.userAgent;
+  get('ios').hidden=/Android/i.test(ua);
+  get('android').hidden=!get('ios').hidden && (/iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1));
+  get('hint').hidden=!/TikTok|BytedanceWebview|musical_ly|Trill\//i.test(ua);
+
+  const copy={
+    en:{
+      headline:'Grow your vocabulary',trust:'Free, with no ads and no account.',
+      hint:'Store won’t open? Tap ⋯ in the top right and choose “Open in browser”.',
+      apple:'Download on the App Store',play:'Get it on Google Play',
+      support:['Support','/en/'],privacy:['Privacy','/en/privacy/'],imprint:['Legal notice','/en/legal/']
+    },
+    fr:{
+      headline:'Enrichis ton vocabulaire',trust:'Gratuit, sans publicité, sans compte.',
+      hint:'La boutique ne s’ouvre pas ? Appuie sur ⋯ en haut à droite et choisis « Ouvrir dans le navigateur ».',
+      apple:'Télécharger dans l’App Store',play:'Disponible sur Google Play',
+      support:['Assistance','/fr/'],privacy:['Confidentialité','/fr/confidentialite/'],imprint:['Mentions légales','/fr/mentions-legales/']
+    },
+    es:{
+      headline:'Amplía tu vocabulario',trust:'Gratis, sin anuncios y sin cuenta.',
+      hint:'¿No se abre la tienda? Toca ⋯ arriba a la derecha y elige «Abrir en el navegador».',
+      apple:'Descargar en el App Store',play:'Disponible en Google Play',
+      support:['Ayuda','/es/'],privacy:['Privacidad','/es/privacidad/'],imprint:['Aviso legal','/es/aviso-legal/']
+    },
+    it:{
+      headline:'Arricchisci il tuo vocabolario',trust:'Gratis, senza pubblicità e senza account.',
+      hint:'Lo store non si apre? Tocca ⋯ in alto a destra e scegli “Apri nel browser”.',
+      apple:'Scarica su App Store',play:'Disponibile su Google Play',
+      support:['Assistenza','/it/'],privacy:['Privacy','/it/privacy/'],imprint:['Note legali','/it/note-legali/']
+    }
+  };
+  const supported=['de',...Object.keys(copy)];
+  const requested=new URLSearchParams(location.search).get('lang');
+  const languages=navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language||'en'];
+  const lang=supported.includes(requested) ? requested :
+    languages.map(tag=>tag.split('-')[0].toLowerCase()).find(code=>supported.includes(code)) || 'en';
+  if(lang==='de')return;
+  const text=copy[lang];
+  document.documentElement.lang=lang;
+  document.title='Eloxy – '+text.headline;
+  for(const key of ['headline','trust','hint'])get(key).textContent=text[key];
+  const apple=get('ios').querySelector('img'),play=get('android').querySelector('img');
+  apple.src='/img/badges/app-store-'+lang+'.svg';
+  apple.alt=text.apple;
+  play.src='/img/badges/google-play-'+lang+'.png';
+  play.alt=text.play;
+  for(const key of ['support','privacy','imprint']){
+    get(key).textContent=text[key][0];
+    get(key).href=text[key][1];
+  }
+})();
+</script>
+</body>
+</html>
