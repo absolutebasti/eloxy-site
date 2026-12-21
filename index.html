@@ -655,8 +655,10 @@ var root=document.documentElement,lang='de';
 function tr(k,fallback){return lang==='de'?fallback:(T[lang][k]!==undefined?T[lang][k]:fallback);}
 function setLang(l){
   lang=l;root.lang=l;
-  showWordChat(l);
-  document.querySelector('.hero-try').hidden=false;
+  if(typeof showWordChat==='function'){
+    showWordChat(l);
+    document.querySelector('.hero-try').hidden=false;
+  }
   document.querySelectorAll('[data-t]').forEach(function(el){
     if(el.dataset.de===undefined)el.dataset.de=el.innerHTML;
     el.innerHTML=tr(el.dataset.t,el.dataset.de);
@@ -682,14 +684,26 @@ function setLang(l){
   var ul=document.getElementById(id);
   LANGS.forEach(function(p){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.lang=p[0];b.dataset.l=p[0];b.textContent=p[1];li.appendChild(b);ul.appendChild(li);});
 });
-// Language: ?lang= forces one, then the last choice, then the browser, else English.
-(function(){
-  var ok=LANGS.map(function(p){return p[0];}),q=/[?&]lang=(de|en|fr|es|it)\b/.exec(location.search),saved=null;
-  try{saved=localStorage.getItem('eloxy-lang');}catch(e){}
-  var pick=q?q[1]:(ok.indexOf(saved)>=0?saved:null);
-  if(!pick){(navigator.languages||[navigator.language||'en']).some(function(x){var c=String(x).slice(0,2).toLowerCase();if(ok.indexOf(c)>=0){pick=c;return true;}return false;});}
-  setLang(pick||'en');
-})();
+// Only an explicit language link overrides the browser's current preferences.
+function landingLanguage(){
+  const supported=LANGS.map(([code])=>code);
+  const requested=new URLSearchParams(location.search).get('lang');
+  if(supported.includes(requested))return requested;
+  const languages=navigator.languages && navigator.languages.length
+    ? navigator.languages : [navigator.language||'en'];
+  for(const tag of languages){
+    const code=tag.split('-')[0].toLowerCase();
+    if(supported.includes(code))return code;
+  }
+  return 'en';
+}
+setLang(landingLanguage());
+function refreshLanguage(){
+  const next=landingLanguage();
+  if(next!==lang)setLang(next);
+}
+addEventListener('languagechange',refreshLanguage);
+addEventListener('pageshow',function(e){if(e.persisted)refreshLanguage();});
 var langBox=document.getElementById('lang'),langBtn=langBox.querySelector('button');
 function langMenu(open){langBox.classList.toggle('open',open);langBtn.setAttribute('aria-expanded',open);}
 langBtn.addEventListener('click',function(e){e.stopPropagation();langMenu(!langBox.classList.contains('open'));});
@@ -700,6 +714,7 @@ document.addEventListener('click',function(e){
     var url=new URL(location.href);
     url.searchParams.set('lang',language);
     history.replaceState(history.state,'',url);
+    // The standalone support and legal redirects still use the last manual choice.
     try{localStorage.setItem('eloxy-lang',language);}catch(x){}
     setLang(language);
     if(langBox.contains(b))langBtn.focus({preventScroll:true});
