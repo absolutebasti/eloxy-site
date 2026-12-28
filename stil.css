@@ -16,7 +16,7 @@ body{margin:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 header,main,footer{width:min(calc(100% - 2*max(20px,env(safe-area-inset-left))),42rem);margin-inline:auto}
 header{padding-block:calc(1.25rem + env(safe-area-inset-top)) 1rem;border-bottom:1px solid var(--hair)}
 .brand{display:inline-flex;align-items:center;gap:.55rem;font:700 1.6rem/1 var(--serif);letter-spacing:-.04em;color:var(--ink);text-decoration:none;text-transform:lowercase}
-.brand:before{content:"";width:32px;height:32px;background:url(img/favicon.svg) center/contain no-repeat}
+.brand:before{content:"";width:41px;height:33px;background:url(img/logo.svg) center/contain no-repeat}
 nav{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.9rem}
 nav a{padding-block:.45rem;font-size:.95rem;color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--ink)}

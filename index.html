@@ -65,7 +65,7 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top);background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--hair)}
 .bar{display:flex;align-items:center;gap:12px;max-width:calc(var(--page) + 2*var(--gutter));height:var(--bar);margin:0 auto;padding:0 var(--gutter)}
 .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
-.logo img{width:34px;height:34px;flex:none}
+.logo img{width:44px;height:35px;flex:none}
 .logo span{font:700 24px/1 var(--serif);letter-spacing:-.04em;margin-top:-3px}
 .links{display:none;gap:2px;margin:0;padding:0;list-style:none}
 .links a{display:block;padding:10px 13px;border-radius:999px;font:700 17px/24px var(--serif);color:var(--ink);white-space:nowrap;text-decoration:none;transition:background .2s ease,color .2s ease}
@@ -152,11 +152,18 @@ p{margin:0}
 .bars button[aria-current=true]:after{width:24px;background:var(--pink)}
 .bars button:hover:after{background:var(--white)}
 .bars button[aria-current=true]:hover:after{background:var(--pink)}
-.stage .phone{width:clamp(152px,min(58vw,38svh),250px)}
+.stage .phone{width:clamp(152px,min(58vw,38svh,100vw - 160px),250px)}
+/* The arrows stand beside the iPhone: Apple's marketing rules do not allow covering it. */
+.turner{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,20px)}
+.turn{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.08);color:var(--cream);cursor:pointer;transition:background .2s ease,color .2s ease,opacity .2s ease}
+.turn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.turn[aria-disabled=true]{opacity:.3;cursor:default}
+.turn:focus-visible,.bars button:focus-visible{outline-color:var(--pink);border-radius:50%}
+@media (hover:hover){.turn:not([aria-disabled=true]):hover{background:var(--pink);border-color:var(--pink);color:var(--ink)}}
 .shot{opacity:0;transition:opacity .45s ease}
 .shot.on{opacity:1}
 @media (min-width:680px){
-  .chapter-layout{grid-template-columns:minmax(0,480px) auto;justify-content:center;gap:clamp(32px,7vw,100px)}
+  .chapter-layout{grid-template-columns:minmax(0,480px) auto;justify-content:center;gap:clamp(24px,5vw,72px)}
   .stage .phone{width:clamp(150px,min(26vw,35svh),300px)}
 }
 
@@ -287,7 +294,7 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .bars button:after,.ch,.shot,.getbar,.dock,.nav,.lang ul{transition:none}
+  .bars button:after,.ch,.shot,.turn,.getbar,.dock,.nav,.lang ul{transition:none}
   .js .rv{opacity:1;transform:none;transition:none}
   .js .hero .up,.js .hero .up2{animation:none}
 }
@@ -349,7 +356,7 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
 <a class="skip" href="#main" data-t="skip">Zum Inhalt</a>
 <header class="nav" id="nav">
   <div class="bar">
-    <a class="logo" href="./" aria-label="Eloxy"><img src="img/favicon.svg" alt="" width="34" height="34"><span>eloxy</span></a>
+    <a class="logo" href="./" aria-label="Eloxy"><img src="img/logo.svg" alt="" width="44" height="35"><span>eloxy</span></a>
     <ul class="links"><li><a href="#lernen" data-t="nav.learn">So lernst du</a></li><li><a href="#sprachen" data-t="nav.langs">Sprachen</a></li><li><a href="/support/" data-legal="support" data-t="lg.support">Support</a></li></ul>
     <div class="tools">
       <div class="lang" id="lang">
@@ -457,13 +464,17 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
         <p class="lead" data-t="c4.p">Acht Wörter ergeben ein Buch. Mit einem kurzen Abschlusstest stellst du es in dein Regal. Sitzt etwas noch nicht, übst du es und versuchst es gleich noch einmal.</p>
       </div>
     </div>
-    <div class="phone">
-      <div class="dev">
-        <img class="shot on" data-shot="kontext" src="img/app/de/kontext.webp" alt="Übung: die Bedeutung eines Worts aus dem Satz erschließen" data-t-alt="a.kontext" width="735" height="1500" loading="lazy">
-        <img class="shot" data-shot="zitat" src="img/app/de/zitat.webp" alt="Übung: Wer hat dieses Zitat gesagt?" data-t-alt="a.zitat" width="735" height="1500" loading="lazy">
-        <img class="shot" data-shot="themen" src="img/app/de/themen.webp" alt="Katalog mit Redewendungen, Zitaten und Themen wie Rhetorik und Geld" data-t-alt="a.themen" width="735" height="1500" loading="lazy">
-        <img class="shot" data-shot="runde" src="img/app/de/runde.webp" alt="Rundenende: drei gelernte Wörter und der Weg bis zum nächsten Buch" data-t-alt="a.runde" width="735" height="1500" loading="lazy">
+    <div class="turner">
+      <button class="turn" type="button" data-turn="-1" aria-label="Vorherige Ansicht" data-t-aria="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="phone">
+        <div class="dev">
+          <img class="shot on" data-shot="kontext" src="img/app/de/kontext.webp" alt="Übung: die Bedeutung eines Worts aus dem Satz erschließen" data-t-alt="a.kontext" width="735" height="1500" loading="lazy">
+          <img class="shot" data-shot="zitat" src="img/app/de/zitat.webp" alt="Übung: Wer hat dieses Zitat gesagt?" data-t-alt="a.zitat" width="735" height="1500" loading="lazy">
+          <img class="shot" data-shot="themen" src="img/app/de/themen.webp" alt="Katalog mit Redewendungen, Zitaten und Themen wie Rhetorik und Geld" data-t-alt="a.themen" width="735" height="1500" loading="lazy">
+          <img class="shot" data-shot="runde" src="img/app/de/runde.webp" alt="Rundenende: drei gelernte Wörter und der Weg bis zum nächsten Buch" data-t-alt="a.runde" width="735" height="1500" loading="lazy">
+        </div>
       </div>
+      <button class="turn" type="button" data-turn="1" aria-label="Nächste Ansicht" data-t-aria="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>
@@ -549,7 +560,7 @@ var T={
 en:{
   title:'Eloxy – Vocabulary app for iPhone and Android',
   desc:'Grow your vocabulary with Eloxy: new words you can use every day, twelve topics, plus idioms and quotes. Free, with no ads and no account.',
-  skip:'Skip to content',lang:'Language',menu:'Menu',legal:'Legal','nav.learn':'How it works','nav.langs':'Languages',cta:'Get the app',
+  skip:'Skip to content',lang:'Language',menu:'Menu',legal:'Legal',prev:'Previous screen',next:'Next screen','nav.learn':'How it works','nav.langs':'Languages',cta:'Get the app',
   'hero.kicker':'Vocabulary app for iPhone and Android','hero.h1':'Grow your<br>vocabulary<span class="dot">.</span>',
   'hero.try':'Try it out',
   'hero.lead':'New words, idioms and quotes on the topics you care about.',
@@ -575,7 +586,7 @@ en:{
 fr:{
   title:'Eloxy – L’app de vocabulaire pour iPhone et Android',
   desc:'Enrichis ton vocabulaire avec Eloxy : chaque jour de nouveaux mots utiles au quotidien, douze thèmes, des expressions et des citations. Gratuit, sans publicité, sans compte.',
-  skip:'Aller au contenu',lang:'Langue',menu:'Menu',legal:'Informations légales','nav.learn':'Comment ça marche','nav.langs':'Langues',cta:'Télécharger',
+  skip:'Aller au contenu',lang:'Langue',menu:'Menu',legal:'Informations légales',prev:'Écran précédent',next:'Écran suivant','nav.learn':'Comment ça marche','nav.langs':'Langues',cta:'Télécharger',
   'hero.kicker':'L’app de vocabulaire pour iPhone et Android','hero.h1':'Enrichis ton<br>vocabulaire<span class="dot">.</span>',
   'hero.try':'Essayer',
   'hero.lead':'De nouveaux mots, des expressions et des citations sur les thèmes qui te passionnent.',
@@ -601,7 +612,7 @@ fr:{
 es:{
   title:'Eloxy – App de vocabulario para iPhone y Android',
   desc:'Amplía tu vocabulario con Eloxy: cada día palabras nuevas y útiles, doce temas, además de expresiones y citas. Gratis, sin anuncios y sin cuenta.',
-  skip:'Ir al contenido',lang:'Idioma',menu:'Menú',legal:'Información legal','nav.learn':'Cómo funciona','nav.langs':'Idiomas',cta:'Descargar',
+  skip:'Ir al contenido',lang:'Idioma',menu:'Menú',legal:'Información legal',prev:'Pantalla anterior',next:'Pantalla siguiente','nav.learn':'Cómo funciona','nav.langs':'Idiomas',cta:'Descargar',
   'hero.kicker':'La app de vocabulario para iPhone y Android','hero.h1':'Amplía tu<br>vocabulario<span class="dot">.</span>',
   'hero.try':'Pruébalo',
   'hero.lead':'Palabras nuevas, expresiones y citas sobre los temas que te interesan.',
@@ -627,7 +638,7 @@ es:{
 it:{
   title:'Eloxy – App di vocabolario per iPhone e Android',
   desc:'Arricchisci il tuo vocabolario con Eloxy: ogni giorno parole nuove da usare davvero, dodici argomenti, modi di dire e citazioni. Gratis, senza pubblicità e senza account.',
-  skip:'Vai al contenuto',lang:'Lingua',menu:'Menu',legal:'Note legali','nav.learn':'Come funziona','nav.langs':'Lingue',cta:'Scarica l’app',
+  skip:'Vai al contenuto',lang:'Lingua',menu:'Menu',legal:'Note legali',prev:'Schermata precedente',next:'Schermata successiva','nav.learn':'Come funziona','nav.langs':'Lingue',cta:'Scarica l’app',
   'hero.kicker':'L’app di vocabolario per iPhone e Android','hero.h1':'Arricchisci il tuo<br>vocabolario<span class="dot">.</span>',
   'hero.try':'Prova tu',
   'hero.lead':'Parole nuove, modi di dire e citazioni sugli argomenti che ti appassionano.',
@@ -667,7 +678,7 @@ function setLang(l){
     if(el.dataset.deAlt===undefined)el.dataset.deAlt=el.alt;
     el.alt=tr(el.dataset.tAlt,el.dataset.deAlt);
   });
-  var aria={lang:'Sprache',menu:'Menü',legal:'Rechtliches'};
+  var aria={lang:'Sprache',menu:'Menü',legal:'Rechtliches',prev:'Vorherige Ansicht',next:'Nächste Ansicht'};
   document.querySelectorAll('[data-t-aria]').forEach(function(el){el.setAttribute('aria-label',tr(el.dataset.tAria,aria[el.dataset.tAria]));});
   document.querySelectorAll('img[data-shot]').forEach(function(el){el.src='img/app/'+l+'/'+el.dataset.shot+'.webp';});
   // The French badge is a little wider (Apple artwork 126.5 × 40 instead of 119.7 × 40).
@@ -738,6 +749,7 @@ var stage = document.getElementById('stage');
   const chapters = [...stage.querySelectorAll('.ch')];
   const shots = stage.querySelectorAll('.shot');
   const buttons = [...stage.querySelectorAll('.bars button')];
+  const turns = [...stage.querySelectorAll('.turn')];
   let current = -1;
 
   function goTo(index) {
@@ -751,7 +763,11 @@ var stage = document.getElementById('stage');
       shots[i].setAttribute('aria-hidden', String(!active));
       buttons[i].setAttribute('aria-current', String(active));
     });
+    // aria-disabled instead of disabled keeps the keyboard focus on the arrow at either end.
+    turns.forEach(turn => turn.setAttribute('aria-disabled', String(!buttons[current + Number(turn.dataset.turn)])));
   }
+
+  turns.forEach(turn => turn.addEventListener('click', () => goTo(current + Number(turn.dataset.turn))));
 
   buttons.forEach((button, index) => {
     button.addEventListener('click', () => goTo(index));
