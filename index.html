@@ -65,8 +65,9 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top);background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--hair)}
 .bar{display:flex;align-items:center;gap:12px;max-width:calc(var(--page) + 2*var(--gutter));height:var(--bar);margin:0 auto;padding:0 var(--gutter)}
 .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
-.logo img{width:44px;height:35px;flex:none}
-.logo span{font:700 24px/1 var(--serif);letter-spacing:-.04em;margin-top:-3px}
+.logo img{width:34px;height:34px;flex:none}
+.logo .wordmark{width:87.5px;height:28px}
+@media (max-width:359px){.logo{gap:7px}.logo img{width:28px;height:28px}.logo .wordmark{width:65.6px;height:21px}}
 .links{display:none;gap:2px;margin:0;padding:0;list-style:none}
 .links a{display:block;padding:10px 13px;border-radius:999px;font:700 17px/24px var(--serif);color:var(--ink);white-space:nowrap;text-decoration:none;transition:background .2s ease,color .2s ease}
 .links a:hover{background:rgba(18,27,69,.07);color:var(--ink)}
@@ -356,7 +357,7 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
 <a class="skip" href="#main" data-t="skip">Zum Inhalt</a>
 <header class="nav" id="nav">
   <div class="bar">
-    <a class="logo" href="./" aria-label="Eloxy"><img src="img/logo.svg" alt="" width="44" height="35"><span>eloxy</span></a>
+    <a class="logo" href="./" aria-label="Eloxy"><img src="img/favicon.svg" alt="" width="34" height="34"><img class="wordmark" src="img/wordmark.svg" alt="" width="88" height="28"></a>
     <ul class="links"><li><a href="#lernen" data-t="nav.learn">So lernst du</a></li><li><a href="#sprachen" data-t="nav.langs">Sprachen</a></li><li><a href="/support/" data-legal="support" data-t="lg.support">Support</a></li></ul>
     <div class="tools">
       <div class="lang" id="lang">
