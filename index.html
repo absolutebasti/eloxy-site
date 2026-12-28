@@ -10,7 +10,7 @@
 (function(d,n){var ua=n.userAgent||'';d.dataset.dev=/Android/i.test(ua)?'android':(/iPhone|iPad|iPod/.test(ua)||(n.platform==='MacIntel'&&n.maxTouchPoints>1))?'ios':'other';d.classList.add('js');})(document.documentElement,navigator);
 </script>
 <title>Eloxy – Wortschatz-App für iPhone und Android</title>
-<meta name="description" content="Erweitere deinen Wortschatz mit Eloxy: über 11.000 Wörter pro Sprache in 28 Themen, dazu Redewendungen und Zitate. Kostenlos, ohne Werbung, ohne Konto.">
+<meta name="description" content="Erweitere deinen Wortschatz mit Eloxy: jeden Tag neue Wörter für den Alltag, zwölf Themen, dazu Redewendungen und Zitate. Kostenlos, ohne Werbung, ohne Konto.">
 <link rel="canonical" href="https://eloxy.torchtechnology.de/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eloxy.torchtechnology.de/">
@@ -382,7 +382,7 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
   </div>
   <div class="phones" aria-hidden="true">
     <div class="photo"><picture><source media="(min-width:600px)" srcset="img/saal-weit.webp"><img src="img/saal.webp" alt="" width="1100" height="1010" fetchpriority="high"></picture></div>
-    <div class="phone side l"><img data-shot="kontext" src="img/app/de/kontext.webp" alt="" width="735" height="1500"></div>
+    <div class="phone side l"><img data-shot="neu" src="img/app/de/neu.webp" alt="" width="735" height="1500"></div>
     <div class="phone main"><img data-shot="heute" src="img/app/de/heute.webp" alt="" width="735" height="1500" fetchpriority="high"></div>
     <div class="phone side r"><img data-shot="zitat" src="img/app/de/zitat.webp" alt="" width="735" height="1500"></div>
   </div>
@@ -422,8 +422,8 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
 </section>
 
 <div class="facts">
-  <div class="rv"><div class="num" data-t="f1.n">11.000+</div><p data-t="f1">Wörter pro Sprache</p></div>
-  <div class="rv"><div class="num">28</div><p data-t="f2">Themen, von Alltag bis Philosophie</p></div>
+  <div class="rv"><div class="num">8</div><p data-t="f1">Wörter ergeben ein Buch</p></div>
+  <div class="rv"><div class="num">12</div><p data-t="f2">Themen, von Psychologie bis Kunst</p></div>
   <div class="rv"><div class="num">5</div><p data-t="f3">Sprachen, alle offline</p></div>
 </div>
 
@@ -437,9 +437,9 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
         <button type="button" aria-controls="chapter-4" aria-labelledby="chapter-title-4"></button>
       </div>
       <div class="ch on" id="chapter-1">
-        <p class="kicker" data-t="c1.k">Fünf Übungen</p>
+        <p class="kicker" data-t="c1.k">Deine Runde</p>
         <h2 id="chapter-title-1" data-t="c1.h">Wörter im Kontext verstehen.</h2>
-        <p class="lead" data-t="c1.p">Lies den Satz und erschließe dir die Bedeutung. Danach setzt du das Wort ein, unterscheidest es von ähnlichen und baust es in einen eigenen Satz.</p>
+        <p class="lead" data-t="c1.p">In jeder Runde lernst du bis zu drei neue Wörter kennen und frischst bekannte auf. Finde Synonyme, ergänze Sätze und entdecke feine Unterschiede. Was du schon kennst, überspringst du.</p>
       </div>
       <div class="ch" id="chapter-2">
         <p class="kicker" data-t="c2.k">Zitate</p>
@@ -447,22 +447,22 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
         <p class="lead" data-t="c2.p">Entdecke, wer es gesagt hat, woher es stammt und wann es passt. Jedes Zitat mit Werk und Beleg.</p>
       </div>
       <div class="ch" id="chapter-3">
-        <p class="kicker" data-t="c3.k">28 Themen</p>
+        <p class="kicker" data-t="c3.k">12 Themen</p>
         <h2 id="chapter-title-3" data-t="c3.h">Was interessiert dich?</h2>
-        <p class="lead" data-t="c3.p">Wähle für jede Sprache bis zu drei Themen, von Recht über Wirtschaft bis Philosophie. Dazu Redewendungen und Zitate, wenn du magst.</p>
+        <p class="lead" data-t="c3.p">Im Katalog übst du gezielt ein Thema, zum Beispiel Psychologie, Geld oder Kunst. Entdecke auch Redewendungen und Zitate für den passenden Moment.</p>
       </div>
       <div class="ch" id="chapter-4">
         <p class="kicker" data-t="c4.k">Dein Regal</p>
         <h2 id="chapter-title-4" data-t="c4.h">So wächst dein Wortschatz.</h2>
-        <p class="lead" data-t="c4.p">Eloxy wiederholt jedes Wort, kurz bevor du es vergessen würdest. Jedes abgeschlossene Kapitel wird ein Buch in deinem Regal.</p>
+        <p class="lead" data-t="c4.p">Acht Wörter ergeben ein Buch. Mit einem kurzen Abschlusstest stellst du es in dein Regal. Sitzt etwas noch nicht, übst du es und versuchst es gleich noch einmal.</p>
       </div>
     </div>
     <div class="phone">
       <div class="dev">
         <img class="shot on" data-shot="kontext" src="img/app/de/kontext.webp" alt="Übung: die Bedeutung eines Worts aus dem Satz erschließen" data-t-alt="a.kontext" width="735" height="1500" loading="lazy">
         <img class="shot" data-shot="zitat" src="img/app/de/zitat.webp" alt="Übung: Wer hat dieses Zitat gesagt?" data-t-alt="a.zitat" width="735" height="1500" loading="lazy">
-        <img class="shot" data-shot="themen" src="img/app/de/themen.webp" alt="Themenauswahl mit Zitaten, Redewendungen, Alltag und Business" data-t-alt="a.themen" width="735" height="1500" loading="lazy">
-        <img class="shot" data-shot="regal" src="img/app/de/regal.webp" alt="Bücherregal: jedes abgeschlossene Kapitel ein Buch" data-t-alt="a.regal" width="735" height="1500" loading="lazy">
+        <img class="shot" data-shot="themen" src="img/app/de/themen.webp" alt="Katalog mit Redewendungen, Zitaten und Themen wie Rhetorik und Geld" data-t-alt="a.themen" width="735" height="1500" loading="lazy">
+        <img class="shot" data-shot="runde" src="img/app/de/runde.webp" alt="Rundenende: drei gelernte Wörter und der Weg bis zum nächsten Buch" data-t-alt="a.runde" width="735" height="1500" loading="lazy">
       </div>
     </div>
   </div>
@@ -489,7 +489,7 @@ footer .flangs button[aria-current=true]{text-decoration:underline;text-decorati
     <h2 class="rv" data-t="t.h">Jeden Tag ein Stück weiter.</h2>
     <div class="grid">
       <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><h3 data-t="t1.h">Deine Erinnerung</h3><p data-t="t1.p">Wähle die Uhrzeit, zu der du ans Lernen erinnert werden möchtest.</p></div>
-      <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.2-4 2.4-5.2.3 1.8 1.2 2.7 2.1 3.2C12 9 11.5 6 12 3z"/></svg><h3 data-t="t2.h">Deine Lernserie</h3><p data-t="t2.p">Jeder Lerntag zählt. Verpasst du einen Tag, bleibt deine Serie mit einem verfügbaren Serienschutz erhalten.</p></div>
+      <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.2-4 2.4-5.2.3 1.8 1.2 2.7 2.1 3.2C12 9 11.5 6 12 3z"/></svg><h3 data-t="t2.h">Deine Lernserie</h3><p data-t="t2.p">Jeder Lerntag zählt. Zwei Pausentage schützen deine Serie, falls mal etwas dazwischenkommt.</p></div>
       <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg><h3>Widget</h3><p data-t="t3.p">Wörter aus deinem Lernstand und deine Serie direkt auf dem Homescreen.</p></div>
       <div class="tile rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3 data-t="t4.h">Privat und offline</h3><p data-t="t4.p">Dein Lernstand bleibt auf deinem iPhone. Eloxy funktioniert auch ohne Internet.</p></div>
     </div>
@@ -548,23 +548,23 @@ var LEGAL={
 var T={
 en:{
   title:'Eloxy – Vocabulary app for iPhone and Android',
-  desc:'Grow your vocabulary with Eloxy: more than 11,000 words per language across 28 topics, plus idioms and quotes. Free, with no ads and no account.',
+  desc:'Grow your vocabulary with Eloxy: new words you can use every day, twelve topics, plus idioms and quotes. Free, with no ads and no account.',
   skip:'Skip to content',lang:'Language',menu:'Menu',legal:'Legal','nav.learn':'How it works','nav.langs':'Languages',cta:'Get the app',
   'hero.kicker':'Vocabulary app for iPhone and Android','hero.h1':'Grow your<br>vocabulary<span class="dot">.</span>',
   'hero.try':'Try it out',
   'hero.lead':'New words, idioms and quotes on the topics you care about.',
   'badge.play':'Get it on Google Play',badge:'Download on the App Store',scan1:'Scan with your iPhone',scan2:'to get Eloxy',trust:'Free, with no ads and no account.',
   droid:'Eloxy is currently available for iPhone.',
-  'f1.n':'11,000+',f1:'words per language',f2:'topics, from everyday life to philosophy',f3:'languages, all offline',
-  'c1.k':'Five exercises','c1.h':'Meet a word in context.','c1.p':'Read the sentence and work out what the word means. Then fill it in, tell it apart from similar words and use it in a sentence of your own.',
+  f1:'words make a book',f2:'topics, from psychology to the arts',f3:'languages, all offline',
+  'c1.k':'Your round','c1.h':'Meet a word in context.','c1.p':'Each round introduces up to three new words and refreshes some you’ve met before. Match synonyms, fill in missing words and discover fine differences. Skip any word you already know.',
   'c2.k':'Quotes','c2.h':'A quote for the right moment.','c2.p':'Find out who said it, where it comes from and when it fits. Every quote comes with its source.',
-  'c3.k':'28 topics','c3.h':'What interests you?','c3.p':'Choose up to three topics for each language, from law and business to philosophy. Add idioms and quotes if you like.',
-  'c4.k':'Your bookshelf','c4.h':'Watch your vocabulary grow.','c4.p':'Eloxy brings each word back just before you would forget it. Each chapter you complete adds a book to your shelf.',
-  'a.kontext':'Exercise: work out a word’s meaning from the sentence','a.zitat':'Exercise: who said this quote?','a.themen':'Topic picker with quotes, idioms, everyday life and business','a.regal':'Bookshelf: one book for each completed chapter',
+  'c3.k':'12 topics','c3.h':'What interests you?','c3.p':'Pick a topic from the catalog, such as psychology, money or the arts. Discover idioms and quotes for the right moment, too.',
+  'c4.k':'Your bookshelf','c4.h':'Watch your vocabulary grow.','c4.p':'Eight words make a book. Pass a short test to put it on your shelf. If something hasn’t stuck yet, practise it and try again right away.',
+  'a.kontext':'Exercise: work out a word’s meaning from the sentence','a.zitat':'Exercise: who said this quote?','a.themen':'Catalog with idioms, quotes and topics such as rhetoric and money','a.runde':'End of a round: three words learned and the way to the next book',
   'l.k':'Choose the website language','l.h':'Your vocabulary in five&nbsp;languages.','l.p':'For the languages you already speak. Each one has its own topics and keeps its own progress.',
   't.k':'A habit without the pressure','t.h':'A little further every day.',
   't1.h':'Your reminder','t1.p':'Choose when you’d like a reminder to practise.',
-  't2.h':'Your learning streak','t2.p':'See how many days in a row you’ve practised. If you miss a day, an available streak freeze keeps your streak going.',
+  't2.h':'Your learning streak','t2.p':'Every day you practise counts. Two rest days protect your streak when something comes up.',
   't3.p':'Words from your learning history and your streak, right on your Home Screen.',
   't4.h':'Private and offline','t4.p':'Your progress stays on your iPhone, and Eloxy works without an internet connection.',
   'end.h':'What will your<br>next word be?','end.p':'Free, with no ads and no in-app purchases.','end.req':'For iPhone with iOS 18 or later and for Android.',
@@ -574,23 +574,23 @@ en:{
 },
 fr:{
   title:'Eloxy – L’app de vocabulaire pour iPhone et Android',
-  desc:'Enrichis ton vocabulaire avec Eloxy : plus de 11 000 mots par langue dans 28 thèmes, des expressions et des citations. Gratuit, sans publicité, sans compte.',
+  desc:'Enrichis ton vocabulaire avec Eloxy : chaque jour de nouveaux mots utiles au quotidien, douze thèmes, des expressions et des citations. Gratuit, sans publicité, sans compte.',
   skip:'Aller au contenu',lang:'Langue',menu:'Menu',legal:'Informations légales','nav.learn':'Comment ça marche','nav.langs':'Langues',cta:'Télécharger',
   'hero.kicker':'L’app de vocabulaire pour iPhone et Android','hero.h1':'Enrichis ton<br>vocabulaire<span class="dot">.</span>',
   'hero.try':'Essayer',
   'hero.lead':'De nouveaux mots, des expressions et des citations sur les thèmes qui te passionnent.',
   'badge.play':'Disponible sur Google Play',badge:'Télécharger dans l’App Store',scan1:'Scanne avec ton iPhone',scan2:'pour télécharger Eloxy',trust:'Gratuit, sans publicité, sans compte.',
   droid:'Eloxy est disponible pour l’instant sur iPhone.',
-  'f1.n':'11&#8239;000+',f1:'mots par langue',f2:'thèmes, du quotidien à la philosophie',f3:'langues, toutes hors ligne',
-  'c1.k':'Cinq exercices','c1.h':'Un mot dans son contexte.','c1.p':'Lis la phrase et déduis le sens du mot. Ensuite, replace-le dans un texte, distingue-le de ses voisins et utilise-le dans ta propre phrase.',
+  f1:'mots forment un livre',f2:'thèmes, de la psychologie aux arts',f3:'langues, toutes hors ligne',
+  'c1.k':'Ta série','c1.h':'Un mot dans son contexte.','c1.p':'Chaque série te présente jusqu’à trois nouveaux mots et t’en fait revoir d’autres. Associe des synonymes, complète des phrases et découvre les nuances. Tu peux passer les mots que tu connais déjà.',
   'c2.k':'Citations','c2.h':'Une citation au bon moment.','c2.p':'Découvre qui l’a dit, d’où elle vient et quand la glisser dans la conversation. Chaque citation avec sa source.',
-  'c3.k':'28 thèmes','c3.h':'Qu’est-ce qui t’intéresse&nbsp;?','c3.p':'Choisis jusqu’à trois thèmes par langue, du droit à la philosophie en passant par l’économie. Ajoute les expressions et les citations si tu le souhaites.',
-  'c4.k':'Ta bibliothèque','c4.h':'Tes progrès en un coup d’œil.','c4.p':'Eloxy te repropose chaque mot juste avant que tu ne l’oublies. Chaque chapitre terminé ajoute un livre à ta bibliothèque.',
-  'a.kontext':'Exercice : déduire le sens d’un mot à partir de la phrase','a.zitat':'Exercice : qui est l’auteur de cette citation ?','a.themen':'Choix des thèmes : citations, expressions, vie quotidienne, business','a.regal':'Bibliothèque : un livre par chapitre terminé',
+  'c3.k':'12 thèmes','c3.h':'Qu’est-ce qui t’intéresse&nbsp;?','c3.p':'Choisis un thème dans le catalogue, comme la psychologie, l’argent ou les arts. Découvre aussi des expressions et des citations à placer au bon moment.',
+  'c4.k':'Ton étagère','c4.h':'Tes progrès en un coup d’œil.','c4.p':'Huit mots forment un livre. Réussis un petit test et il rejoint ton étagère. Si certains mots t’échappent encore, tu les revois et tu réessaies aussitôt.',
+  'a.kontext':'Exercice : déduire le sens d’un mot à partir de la phrase','a.zitat':'Exercice : qui est l’auteur de cette citation ?','a.themen':'Catalogue avec des expressions, des citations et des thèmes comme la rhétorique et l’argent','a.runde':'Fin de série : trois mots appris et le chemin jusqu’au prochain livre',
   'l.k':'Choisir la langue du site','l.h':'Tes mots en cinq&nbsp;langues.','l.p':'Pour les langues que tu parles déjà. Chacune a ses propres thèmes et garde ta progression.',
   't.k':'Une habitude, sans pression','t.h':'Un peu plus loin chaque jour.',
   't1.h':'Ton rappel','t1.p':'Choisis l’heure à laquelle tu souhaites recevoir ton rappel.',
-  't2.h':'Ta série','t2.p':'Suis tes jours de pratique consécutifs. Si tu manques un jour et qu’il te reste un joker, ta série continue.',
+  't2.h':'Ta série','t2.p':'Chaque jour de pratique compte. Deux jours de repos protègent ta série en cas d’imprévu.',
   't3.p':'Des mots de ton parcours et ta série, directement sur l’écran d’accueil.',
   't4.h':'Privé et hors ligne','t4.p':'Ta progression reste sur ton iPhone, et Eloxy fonctionne même sans connexion.',
   'end.h':'Quel sera ton<br>prochain mot&nbsp;?','end.p':'Gratuit, sans publicité ni achat intégré.','end.req':'Pour iPhone avec iOS 18 ou version ultérieure, et pour Android.',
@@ -600,23 +600,23 @@ fr:{
 },
 es:{
   title:'Eloxy – App de vocabulario para iPhone y Android',
-  desc:'Amplía tu vocabulario con Eloxy: más de 11.000 palabras por idioma en 28 temas, además de expresiones y citas. Gratis, sin anuncios y sin cuenta.',
+  desc:'Amplía tu vocabulario con Eloxy: cada día palabras nuevas y útiles, doce temas, además de expresiones y citas. Gratis, sin anuncios y sin cuenta.',
   skip:'Ir al contenido',lang:'Idioma',menu:'Menú',legal:'Información legal','nav.learn':'Cómo funciona','nav.langs':'Idiomas',cta:'Descargar',
   'hero.kicker':'La app de vocabulario para iPhone y Android','hero.h1':'Amplía tu<br>vocabulario<span class="dot">.</span>',
   'hero.try':'Pruébalo',
   'hero.lead':'Palabras nuevas, expresiones y citas sobre los temas que te interesan.',
   'badge.play':'Disponible en Google Play',badge:'Descargar en el App Store',scan1:'Escanea con tu iPhone',scan2:'para descargar Eloxy',trust:'Gratis, sin anuncios y sin cuenta.',
   droid:'Por ahora, Eloxy está disponible para iPhone.',
-  'f1.n':'11.000+',f1:'palabras por idioma',f2:'temas, de la vida cotidiana a la filosofía',f3:'idiomas, todos sin conexión',
-  'c1.k':'Cinco ejercicios','c1.h':'Cada palabra en su contexto.','c1.p':'Lee la frase y deduce el significado. Después, colócala en su hueco, distínguela de otras parecidas y úsala en una frase tuya.',
+  f1:'palabras forman un libro',f2:'temas, de la psicología al arte',f3:'idiomas, todos sin conexión',
+  'c1.k':'Tu ronda','c1.h':'Cada palabra en su contexto.','c1.p':'Cada ronda te presenta hasta tres palabras nuevas y te hace repasar otras. Empareja sinónimos, completa frases y descubre los matices. Puedes saltarte las palabras que ya conoces.',
   'c2.k':'Citas','c2.h':'Una cita para cada ocasión.','c2.p':'Descubre quién lo dijo, de dónde viene y cuándo citarlo. Cada cita con su obra y su fuente.',
-  'c3.k':'28 temas','c3.h':'¿Qué te interesa?','c3.p':'Elige hasta tres temas por idioma, del derecho a la filosofía pasando por la economía. Añade expresiones y citas si te interesan.',
-  'c4.k':'Tu estantería','c4.h':'Así crece tu vocabulario.','c4.p':'Eloxy repasa cada palabra justo antes de que la olvides. Cada capítulo que completas añade un libro a tu estantería.',
-  'a.kontext':'Ejercicio: deducir el significado de una palabra por la frase','a.zitat':'Ejercicio: ¿quién dijo esta cita?','a.themen':'Selección de temas: citas, expresiones, vida cotidiana y negocios','a.regal':'Estantería: un libro por cada capítulo completado',
+  'c3.k':'12 temas','c3.h':'¿Qué te interesa?','c3.p':'Elige un tema del catálogo, como la psicología, el dinero o el arte. Descubre también expresiones y citas para cada ocasión.',
+  'c4.k':'Tu estantería','c4.h':'Así crece tu vocabulario.','c4.p':'Ocho palabras forman un libro. Supera una prueba breve y pasa a tu estantería. Si alguna palabra se te resiste, la repasas y lo intentas de nuevo enseguida.',
+  'a.kontext':'Ejercicio: deducir el significado de una palabra por la frase','a.zitat':'Ejercicio: ¿quién dijo esta cita?','a.themen':'Catálogo con expresiones, citas y temas como retórica y dinero','a.runde':'Fin de la ronda: tres palabras aprendidas y el camino hasta el próximo libro',
   'l.k':'Elige el idioma del sitio','l.h':'Tus palabras en cinco&nbsp;idiomas.','l.p':'Para los idiomas que ya hablas. Cada uno tiene sus propios temas y guarda tu progreso.',
   't.k':'Constancia sin estrés','t.h':'Un poco más cada día.',
   't1.h':'Tu recordatorio','t1.p':'Elige a qué hora quieres recibir el recordatorio para practicar.',
-  't2.h':'Tu racha','t2.p':'Mira cuántos días seguidos has practicado. Si te saltas un día y te queda un protector, mantienes la racha.',
+  't2.h':'Tu racha','t2.p':'Cada día que practicas cuenta. Dos días de descanso protegen tu racha si surge algo.',
   't3.p':'Palabras de tu aprendizaje y tu racha, directamente en la pantalla de inicio.',
   't4.h':'Privado y sin conexión','t4.p':'Tu progreso se queda en tu iPhone, y Eloxy funciona también sin internet.',
   'end.h':'¿Cuál será tu<br>próxima palabra?','end.p':'Gratis, sin anuncios ni compras integradas.','end.req':'Para iPhone con iOS 18 o posterior, y para Android.',
@@ -626,23 +626,23 @@ es:{
 },
 it:{
   title:'Eloxy – App di vocabolario per iPhone e Android',
-  desc:'Arricchisci il tuo vocabolario con Eloxy: oltre 11.000 parole per lingua in 28 argomenti, con modi di dire e citazioni. Gratis, senza pubblicità e senza account.',
+  desc:'Arricchisci il tuo vocabolario con Eloxy: ogni giorno parole nuove da usare davvero, dodici argomenti, modi di dire e citazioni. Gratis, senza pubblicità e senza account.',
   skip:'Vai al contenuto',lang:'Lingua',menu:'Menu',legal:'Note legali','nav.learn':'Come funziona','nav.langs':'Lingue',cta:'Scarica l’app',
   'hero.kicker':'L’app di vocabolario per iPhone e Android','hero.h1':'Arricchisci il tuo<br>vocabolario<span class="dot">.</span>',
   'hero.try':'Prova tu',
   'hero.lead':'Parole nuove, modi di dire e citazioni sugli argomenti che ti appassionano.',
   'badge.play':'Disponibile su Google Play',badge:'Scarica su App Store',scan1:'Inquadra con il tuo iPhone',scan2:'per scaricare Eloxy',trust:'Gratis, senza pubblicità e senza account.',
   droid:'Per ora Eloxy è disponibile per iPhone.',
-  'f1.n':'11.000+',f1:'parole per lingua',f2:'argomenti, dalla vita quotidiana alla filosofia',f3:'lingue, tutte offline',
-  'c1.k':'Cinque esercizi','c1.h':'Ogni parola nel suo contesto.','c1.p':'Leggi la frase e prova a coglierne il significato. Poi inseriscila al posto giusto, distinguila da quelle simili e usala in una frase tua.',
+  f1:'parole formano un libro',f2:'argomenti, dalla psicologia all’arte',f3:'lingue, tutte offline',
+  'c1.k':'Il tuo turno','c1.h':'Ogni parola nel suo contesto.','c1.p':'Ogni turno ti presenta fino a tre parole nuove e te ne fa ripassare altre. Abbina i sinonimi, completa le frasi e scopri le sfumature. Puoi saltare le parole che conosci già.',
   'c2.k':'Citazioni','c2.h':'Una citazione al momento giusto.','c2.p':'Scopri chi l’ha detta, da dove viene e quando usarla. Ogni citazione con la sua fonte.',
-  'c3.k':'28 argomenti','c3.h':'Che cosa ti incuriosisce?','c3.p':'Scegli fino a tre argomenti per lingua, dal diritto alla filosofia passando per l’economia. Se vuoi, aggiungi modi di dire e citazioni.',
-  'c4.k':'La tua libreria','c4.h':'I tuoi progressi a colpo d’occhio.','c4.p':'Eloxy ti ripropone ogni parola poco prima che tu la dimentichi. Ogni capitolo completato aggiunge un libro alla tua libreria.',
-  'a.kontext':'Esercizio: dedurre il significato di una parola dalla frase','a.zitat':'Esercizio: chi ha detto questa citazione?','a.themen':'Scelta degli argomenti: citazioni, modi di dire, vita quotidiana e business','a.regal':'Libreria: un libro per ogni capitolo completato',
+  'c3.k':'12 argomenti','c3.h':'Che cosa ti incuriosisce?','c3.p':'Scegli un argomento dal catalogo, come la psicologia, il denaro o l’arte. Scopri anche modi di dire e citazioni per il momento giusto.',
+  'c4.k':'Il tuo scaffale','c4.h':'I tuoi progressi a colpo d’occhio.','c4.p':'Otto parole formano un libro. Supera un breve test e va sul tuo scaffale. Se qualche parola ti sfugge ancora, la ripassi e riprovi subito.',
+  'a.kontext':'Esercizio: dedurre il significato di una parola dalla frase','a.zitat':'Esercizio: chi ha detto questa citazione?','a.themen':'Catalogo con modi di dire, citazioni e argomenti come retorica e denaro','a.runde':'Fine del turno: tre parole imparate e la strada fino al prossimo libro',
   'l.k':'Scegli la lingua del sito','l.h':'Le tue parole in cinque&nbsp;lingue.','l.p':'Per le lingue che già parli. Ognuna ha i suoi argomenti e ricorda i tuoi progressi.',
   't.k':'Costanza senza stress','t.h':'Ogni giorno un passo avanti.',
   't1.h':'Il tuo promemoria','t1.p':'Scegli a che ora vuoi ricevere il promemoria per esercitarti.',
-  't2.h':'La tua serie','t2.p':'Scopri per quanti giorni di fila ti sei esercitato. Se salti un giorno e hai una protezione disponibile, la serie continua.',
+  't2.h':'La tua serie','t2.p':'Ogni giorno di pratica conta. Due giorni di riposo proteggono la tua serie in caso di imprevisti.',
   't3.p':'Parole dal tuo percorso e la tua serie, direttamente nella schermata Home.',
   't4.h':'Privato e offline','t4.p':'I tuoi progressi restano sul tuo iPhone, ed Eloxy funziona anche senza internet.',
   'end.h':'Quale sarà la tua<br>prossima parola?','end.p':'Gratis, senza pubblicità né acquisti in-app.','end.req':'Per iPhone con iOS 18 o versioni successive, e per Android.',
